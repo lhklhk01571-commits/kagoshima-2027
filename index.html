@@ -1,0 +1,362 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><title>가고시마 가족여행 일정 (보기 전용)</title><style>
+:root{
+  --bg:#EEF3F1; --surface:#FFFFFF; --surface-2:#F3F7F5; --line:#D0DDDA; --text:#15303A; --muted:#50666D;
+  --gold:#9C6F16; --gold-strong:#7F5A0E; --gold-soft:#F5E9CC; --gold-line:#C89B3C;
+  --pink:#B4451F; --pink-soft:#FBE6DD; --navy:#0F3440; --navy-2:#1A4856; --on-navy:#F4EEDD; --on-navy-muted:#B8CDD2;
+  --bad:#B8342A; --bad-soft:#FBE5E2; --warn:#8A5A00; --warn-soft:#FFF0D2; --ok:#2B7A56; --ok-soft:#DFF3E9; --seal:#C0392B;
+  --t1:#1B62A5; --t1s:#DFECF8; --t2:#7A3E9D; --t2s:#F0E4F7; --pa:#2B6E3F; --pas:#E1F2E4; --toph:120px;
+  --shadow:0 1px 2px rgba(15,52,64,.08);
+  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --f-disp:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#091C22; --surface:#10292F; --surface-2:#16343C; --line:#274A54; --text:#ECEEF7; --muted:#9DB6BC;
+    --gold:#DDB35C; --gold-strong:#EDC874; --gold-soft:#3A3322; --gold-line:#B8923F;
+    --pink:#F59A73; --pink-soft:#43271D; --navy:#06161B; --navy-2:#0E2A33; --on-navy:#F4EEDD; --on-navy-muted:#9DB6BC;
+    --bad:#FF8375; --bad-soft:#40202A; --warn:#F3C466; --warn-soft:#3A301A; --ok:#72CFA2; --ok-soft:#173A31; --seal:#E4574A;
+    --shadow:none; --t1:#8CC2F5; --t1s:#12324E; --t2:#D3A6EE; --t2s:#37214A; --pa:#8FD6A0; --pas:#173A26;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#091C22; --surface:#10292F; --surface-2:#16343C; --line:#274A54; --text:#ECEEF7; --muted:#9DB6BC;
+  --gold:#DDB35C; --gold-strong:#EDC874; --gold-soft:#3A3322; --gold-line:#B8923F;
+  --pink:#F59A73; --pink-soft:#43271D; --navy:#06161B; --navy-2:#0E2A33; --on-navy:#F4EEDD; --on-navy-muted:#9DB6BC;
+  --bad:#FF8375; --bad-soft:#40202A; --warn:#F3C466; --warn-soft:#3A301A; --ok:#72CFA2; --ok-soft:#173A31; --seal:#E4574A;
+  --shadow:none; --t1:#8CC2F5; --t1s:#12324E; --t2:#D3A6EE; --t2s:#37214A; --pa:#8FD6A0; --pas:#173A26;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-ui);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:0 auto}
+
+/* 상단 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:var(--on-navy);border-bottom:2px solid var(--gold-line)}
+.top-row{display:flex;align-items:center;gap:6px;padding:10px 14px 8px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-family:var(--f-disp);font-weight:700;font-size:19px;letter-spacing:.02em;line-height:1.2}
+.brand span{font-size:12px;color:var(--on-navy-muted)}
+.icon-btn{min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--on-navy);font-size:18px}
+.icon-btn:disabled{opacity:.35}
+.save-pill{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:12px;color:var(--on-navy);white-space:nowrap}
+.save-pill.off{border-color:var(--warn);color:#F3C466}
+.dtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 10px 10px}
+.dtab{position:relative;border:0;border-radius:10px;background:var(--navy-2);color:var(--on-navy-muted);padding:7px 2px 6px;min-height:52px;line-height:1.2}
+.dtab small{display:block;font-size:11px}
+.dtab strong{display:block;font-size:15px;color:var(--on-navy);font-weight:600}
+.dtab em{font-style:normal;font-size:10px;color:var(--gold-strong)}
+.dtab[aria-selected="true"]{background:var(--gold-line);color:#1A1405}
+.dtab[aria-selected="true"] strong,.dtab[aria-selected="true"] em{color:#1A1405}
+.dtab .today{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+
+/* 하단 탭 */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.nav button{border:0;background:transparent;color:var(--on-navy-muted);padding:8px 2px 9px;min-height:58px;font-size:11px;line-height:1.25;position:relative}
+.nav button span{display:block;font-size:20px;line-height:1.2}
+.nav button[aria-current="page"]{color:var(--on-navy)}
+.nav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--gold-line)}
+main{padding:12px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* 공통 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stack>*+*{margin-top:12px}
+h2.sec{font-family:var(--f-disp);font-size:20px;font-weight:700;margin:22px 2px 8px;line-height:1.3}
+h2.sec:first-child{margin-top:4px}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:none;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);font-weight:500;text-align:center}
+.btn.gold{background:var(--gold-line);border-color:var(--gold-line);color:#1A1405;font-weight:600}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn.full{width:100%}
+.btn.sm{min-height:36px;padding:0 10px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;line-height:1.3;padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+.badge.tbd{background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:600}
+.badge.chk{background:var(--bad-soft);border-color:transparent;color:var(--bad);font-weight:600}
+.badge.grp{font-weight:600}
+.badge.grp.T1{background:var(--t1s);color:var(--t1);border-color:transparent}
+.badge.grp.T2{background:var(--t2s);color:var(--t2);border-color:transparent}
+.badge.grp.PA{background:var(--pas);color:var(--pa);border-color:transparent}
+.item.item.g-T1 .bcard{border-left:4px solid var(--t1)} .item.item.g-T2 .bcard{border-left:4px solid var(--t2)} .item.item.g-PA .bcard{border-left:4px solid var(--pa)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lane{border-radius:12px;padding:9px 10px;font-size:12.5px;line-height:1.45;background:var(--t1s);overflow-wrap:anywhere}
+.lane.T2{background:var(--t2s)} .lane b{display:block;font-size:13.5px;color:var(--t1);margin-bottom:3px} .lane.T2 b{color:var(--t2)}
+.lane div+div{margin-top:3px} .lane .num{font-weight:600}
+.rules{position:sticky;top:var(--toph);z-index:10;margin-top:10px;border-radius:12px;padding:8px 12px;font-size:13px;background:var(--bad-soft);border:1px solid var(--bad);color:var(--text)}
+.rules>b{color:var(--bad)} .rules .num{font-weight:700}
+.par{font-size:13.5px;font-weight:600;border-radius:8px;padding:4px 8px;margin-top:6px;background:var(--pas);color:var(--pa)}
+.pb{font-size:13px;border-radius:8px;padding:4px 8px;margin-top:6px;border:1px dashed var(--line);color:var(--muted)}
+.pb.on{background:var(--pink-soft);border-color:transparent;color:var(--pink);font-weight:600}
+ul.plain{margin:6px 0 0;padding-left:18px;font-size:13.5px} ul.plain li+li{margin-top:4px}
+table.cost{width:100%;border-collapse:collapse;font-size:13.5px} .cost td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top} .cost tr:first-child td{border-top:0}
+.cost td+td{text-align:right} .cost small{display:block;color:var(--muted)} .cost .tot td{font-weight:700;border-top:2px solid var(--gold-line)}
+.linkrow a{color:inherit;text-decoration:none}
+main .filters{flex-wrap:wrap;overflow:visible}
+.filters button[aria-pressed="true"]{background:var(--gold-line);border-color:var(--gold-line);color:#1A1405;font-weight:600}
+.filters button[data-t][aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.save-pill.dd{display:inline-flex;align-items:center;font-weight:700}
+body.big .wrap{zoom:1.22} body.big .top .wrap,body.big .nav .wrap{zoom:1}
+.share .nowl{display:block;padding:7px 10px;margin:4px 0}
+.badge.rain{background:var(--pink-soft);border-color:transparent;color:var(--pink)}
+.badge.new{background:var(--pink);color:#fff;border-color:transparent;font-weight:700}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.notice{border-radius:12px;padding:10px 12px;font-size:13px;background:var(--gold-soft);color:var(--text);border:1px solid transparent}
+.notice.bad{background:var(--bad-soft);color:var(--bad);font-weight:600}
+.notice a{color:inherit}
+input[type=text],input[type=time],input[type=date],textarea,select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);padding:9px 11px}
+textarea{min-height:64px;resize:vertical}
+.toggle{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:500}
+.toggle[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.toggle.jam[aria-pressed="true"]{background:var(--gold-line);border-color:var(--gold-line);color:#1A1405}
+
+/* 일정 요약 */
+.dayhead{padding:6px 2px 4px}
+.dayhead h1{font-family:var(--f-disp);font-weight:700;font-size:25px;line-height:1.25;margin:0}
+.dayhead .route{font-size:14px;color:var(--muted);margin-top:2px}
+.sumbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.sum{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.sum b{font-weight:600}
+.sum.bad{border-color:var(--bad);color:var(--bad)}
+.next-banner{margin:10px 0 2px;border-radius:12px;background:var(--pink-soft);color:var(--text);padding:10px 12px;font-size:14px;border-left:4px solid var(--pink)}
+
+/* 타임라인 */
+.tl{margin-top:10px}
+.item{display:grid;grid-template-columns:52px 18px minmax(0,1fr);column-gap:6px;align-items:stretch}
+.tcol{text-align:right;padding-top:13px;font-weight:600;font-size:15px}
+.tcol small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--gold-line);opacity:.55}
+.node{position:absolute;left:3px;top:17px;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold-line);background:var(--bg)}
+.item.t-pin .node{background:var(--gold-line);transform:rotate(45deg);border-radius:2px;width:11px;height:11px;left:3.5px}
+.item.t-meal .node{border-color:var(--pink);background:var(--pink)}
+.item.t-rep .node{width:8px;height:8px;left:5px;top:19px}
+.item.done .node{background:var(--ok);border-color:var(--ok)}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:4px 0;box-shadow:var(--shadow);min-width:0}
+.item.t-pin .bcard{border-left:4px solid var(--gold-line)}
+.item.t-meal .bcard{border-left:4px solid var(--pink)}
+.item.has-bad .bcard{border-color:var(--bad)}
+.item.done .bcard{opacity:.72}
+.bhead{display:flex;align-items:flex-start;gap:8px;width:100%;border:0;background:transparent;padding:0;text-align:left}
+.bhead .ico{font-size:15px;line-height:1.45;flex:none}
+.bhead .nm{flex:1;min-width:0;font-weight:600;font-size:15.5px;line-height:1.4}
+.bhead .dur{flex:none;font-size:12.5px;color:var(--muted);padding-top:2px}
+.bmeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.kid{font-size:13.5px;margin-top:5px;line-height:1.45}
+.memo{font-size:13.5px;margin-top:6px;color:var(--muted)}
+.memo .lock{font-size:12px}
+.wlist{margin-top:6px}
+.w{font-size:13px;font-weight:600;border-radius:8px;padding:4px 8px;margin-top:4px}
+.w.bad{background:var(--bad-soft);color:var(--bad)}
+.w.warn{background:var(--warn-soft);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:36px;border-radius:18px;padding:0 12px;border:1px dashed var(--pink);background:transparent;color:var(--pink);font-size:13px;font-weight:600}
+.chip:disabled{border-color:var(--line);color:var(--muted)}
+.dayact{display:flex;gap:8px;margin-top:10px}
+.dayact .btn{flex:1}
+.panel{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.panel .lbl{font-size:12px;color:var(--muted);margin-bottom:4px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper .btn{min-width:56px}
+.stepper .val{min-width:74px;text-align:center;font-weight:600}
+.opsline{font-size:13px;color:var(--muted);margin-top:4px}
+.opsline a{color:var(--gold)}
+.gap{display:grid;grid-template-columns:52px 18px minmax(0,1fr);column-gap:6px}
+.gap .rail::before{opacity:.35}
+.gap-body{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0}
+.tv{border:0;background:transparent;color:var(--muted);opacity:.85;font-size:12.5px;min-height:32px;padding:0 4px}
+.tv.adj{color:var(--gold)}
+.slack,.over,.waitl,.nowl,.homel{border-radius:9px;font-size:13px;min-height:34px;padding:0 10px;display:inline-flex;align-items:center}
+.slack{border:1px dashed var(--gold-line);background:transparent;color:var(--gold);font-weight:600}
+.waitl{background:var(--surface-2);color:var(--muted)}
+.over{background:var(--bad);color:#fff;font-weight:700}
+.homel{background:var(--gold-soft);font-weight:600}
+.add{border:0;background:transparent;color:var(--muted);font-size:12.5px;min-height:34px;padding:0 6px}
+.add:hover{color:var(--gold)}
+.nowl{background:var(--pink);color:#fff;font-weight:700;width:100%}
+.skipped{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:8px 10px;border:1px dashed var(--line);border-radius:11px;margin:4px 0}
+.skipped s{flex:1}
+.adjbox{display:flex;align-items:center;gap:6px;width:100%}
+.dnote{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.dnote a,.notice a{color:var(--gold);font-weight:600}
+body{overflow-x:hidden}
+
+/* 한눈에 */
+.ov{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+.ov + .ov{margin-top:10px}
+.ov .t{font-family:var(--f-disp);font-weight:700;font-size:18px}
+.ov .r{color:var(--muted);font-size:13px}
+.ov .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ov .keys{margin-top:8px;font-size:13px;line-height:1.6}
+.pool-g{margin-top:14px}
+.pool-g h3{font-size:13px;color:var(--muted);font-weight:600}
+.pool{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.pool .nm{flex:1;min-width:0;font-size:14px}
+.pool .nm small{display:block;color:var(--muted);font-size:12px}
+
+/* 도장판 */
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kidbtn{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:56px;padding:6px 4px;line-height:1.25}
+.kidbtn b{display:block;font-size:15px}
+.kidbtn small{font-size:12px;color:var(--muted)}
+.kidbtn[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--gold-line)}
+.kidbtn[aria-pressed="true"] small{color:var(--on-navy-muted)}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.cell{position:relative;min-height:150px;border-radius:14px;border:1.5px solid var(--gold-line);background:var(--surface);padding:12px 12px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cell .no{font-family:var(--f-disp);font-weight:700;color:var(--gold);font-size:14px}
+.cell .sn{font-weight:600;font-size:15px;line-height:1.35}
+.cell .q{font-size:12.5px;color:var(--muted);line-height:1.45}
+.cell.next{border-style:dashed;border-color:var(--line);background:var(--surface-2);color:var(--muted)}
+.cell.hl{box-shadow:0 0 0 3px var(--pink)}
+.seal{position:absolute;right:8px;bottom:8px;width:66px;height:66px;border:3px solid var(--seal);border-radius:12px;color:var(--seal);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);font-family:var(--f-disp);font-weight:700;line-height:1.1;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.seal b{font-size:20px}
+.seal span{font-size:12px}
+.seal.c b{font-size:16px}
+.ctag{font-family:var(--f-ui);font-weight:500;font-size:11.5px;color:var(--muted);margin-left:4px}
+.stbar{margin-top:10px}
+.btn.on{background:var(--navy);color:var(--on-navy);border-color:var(--gold-line)}
+.cell.editing{border-style:solid;cursor:default}
+.cell-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.cell-ctl .btn{min-width:44px;min-height:40px}
+.cell.addcell{border-style:dashed;align-items:center;justify-content:center;text-align:center;background:transparent}
+.cell.addcell .sn{color:var(--gold)}
+.seal.pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:rotate(-9deg) scale(1.9);opacity:0}60%{opacity:1}100%{transform:rotate(-9deg) scale(1)}}
+
+/* 시트·모달·토스트 */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(6,10,26,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:86vh;background:var(--bg);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-h{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.sheet-h .bar{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet-h .ttl{display:flex;align-items:center;gap:8px}
+.sheet-h .ttl b{flex:1;font-family:var(--f-disp);font-size:18px}
+.sheet-b{overflow:auto;padding:10px 12px 18px;-webkit-overflow-scrolling:touch}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.filters button{flex:none;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.pick{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:11px 12px;margin-top:8px}
+.pick .nm{font-weight:600;font-size:15px}
+.pick .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pick .bmeta{margin-top:6px}
+.pick.dis{opacity:.5;background:var(--surface-2)}
+.pick.soft{border-style:dashed}
+.modal{width:calc(100% - 24px);max-width:440px;margin:auto;background:var(--surface);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.scrim.center{align-items:center}
+.modal h3{font-family:var(--f-disp);font-size:19px;margin-bottom:8px}
+.modal .row-btns{margin-top:14px;justify-content:flex-end}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--navy);color:var(--on-navy);border:1px solid var(--gold-line);border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);font-size:14px}
+.toast button{white-space:nowrap;flex:none;min-height:36px;border-radius:9px;border:0;background:var(--gold-line);color:#1A1405;font-weight:700;padding:0 12px}
+.list-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.list-row:first-of-type{border-top:0}
+.list-row .grow{flex:1;min-width:0}
+.list-row .grow small{display:block;color:var(--muted);font-size:12px}
+.chk-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.chk-row:first-of-type{border-top:0}
+.chk-box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#1A1405;margin-top:1px}
+.chk-row[aria-checked="true"] .chk-box{background:var(--gold-line)}
+.chk-row[aria-checked="true"] .ct{color:var(--muted);text-decoration:line-through}
+.contact{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.contact:first-of-type{border-top:0}
+.contact .grow{flex:1;min-width:0}
+.contact .grow small{display:block;color:var(--muted);font-size:12px}
+.contact a{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px}
+details.card ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+details.card li+li{margin-top:6px}
+@media (prefers-reduced-motion: reduce){ .seal.pop{animation:none} *{scroll-behavior:auto!important} }
+@media (min-width:600px){ main{padding-left:0;padding-right:0} }
+
+</style></head><body class="share"><div id="app"></div><script id="trip-data" type="application/json">{"updated":"12월 23일","asof":"2026. 12. 23","hasPrev":false,"who":[["all","전체"],["T1","1팀"],["T2","2팀"],["PA","부모님"]],"sees":{"all":null,"T1":["all","NP","T1","DR","PA"],"T2":["all","NP","T2","DR"],"PA":["all","NP","T1","PA"]},"days":[{"date":"2027-02-06","n":1,"md":"2.6","dow":"토","title":"인천 → 이부스키 도착","area":"이부스키","lodge":"이부스키 하쿠스이칸","split":1,"tip":"저녁 식사와 온천만, 관광 없음","rules":null,"travel":"1팀 약 1시간 30분~2시간 / 2팀 약 2시간","rows":[{"s":"12:40","m":760,"e":"14:15","n":"인천공항 출발 · 제주항공 7C1823","ic":"✈️","t":"pin","g":"T1","gl":"1팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"수하물 1인 15kg","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"14:15","m":855,"e":"","n":"가고시마공항 도착 (7C1823)","ic":"🛬","t":"pin","g":"T1","gl":"1팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"운전자는 자동화 게이트 대신 여권 스탬프 받기","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"14:40","m":880,"e":"16:20","n":"인천공항 출발 · 대한항공 KE2179","ic":"✈️","t":"pin","g":"T2","gl":"2팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"15:00","m":900,"e":"","n":"공항 → 이부스키 하쿠스이칸","ic":"🚌","t":"pin","g":"T1","gl":"1팀","sta":"미정","sc":"tbd","tr":"약 1시간 30분~2시간","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"수단: 버스·점보택시·전세송영 중","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"16:20","m":980,"e":"","n":"가고시마공항 도착 (KE2179)","ic":"🛬","t":"pin","g":"T2","gl":"2팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"운전자는 자동화 게이트 대신 여권 스탬프 받기","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"17:00","m":1020,"e":"","n":"료칸 체크인 (대표 일괄), 온천","ic":"🏨","t":"pin","g":"T1","gl":"1팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"유카타를 입어 봐요. 왼쪽 자락이 위로 오게!","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"17:00","m":1020,"e":"","n":"공항 → 이부스키 하쿠스이칸 (19:10경 도착)","ic":"🚌","t":"pin","g":"T2","gl":"2팀","sta":"미정","sc":"tbd","tr":"약 2시간","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"체크인 18:00 초과 → 2/5까지 료칸에 전화","dl":"","dec":"수단: 버스·점보택시·전세송영 중","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"19:30","m":1170,"e":"","n":"료칸 석식 (11명 한 공간)","ic":"🍱","t":"meal","g":"all","gl":"전원","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"최종 입장 19:30 · 21:30 종료","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false}]},{"date":"2027-02-07","n":2,"md":"2.7","dow":"일","title":"이부스키 남부 순환 · 오후 모래찜질","area":"이부스키 남부","lodge":"이부스키 하쿠스이칸","split":0,"tip":"석식 18:30 기준으로 역산한 일정","rules":null,"travel":"약 1시간 30분","rows":[{"s":"07:30","m":450,"e":"","n":"료칸 조식 (7:00~9:00)","ic":"🍱","t":"meal","g":"all","gl":"전원","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"08:40","m":520,"e":"","n":"택시로 이부스키역 앞점 → 09:00 렌터카 2대 인수","ic":"🚗","t":"pin","g":"DR","gl":"운전자 2명","sta":"확정","sc":"ok","tr":"약 7분","dur":"","out":false,"place":"","cost":"택시비 [확인 필요]","pb":"","par":"","note":"여권(입국 스탬프)·국제운전면허증 지참","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"09:30","m":570,"e":"","n":"나가사키바나·류구신사","ic":"⛩️","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 30분","dur":"","out":true,"place":"","cost":"0엔","pb":"비·바람 → 플라워파크 실내정원","par":"신사까지만","note":"","dl":"","dec":"","chk":"","h":"용궁신사는 ‘우라시마 타로’가 거북을 타고 용궁에 갔다는 전설과 이어져요. 우리 ‘별주부전’과 어디가 닮았을까?","kk":"조개껍데기에 소원을 쓰는 신사! 건너편 뾰족한 산(가이몬다케)도 찾아봐요","tt":"가이몬다케(924m, 별명 ‘사쓰마 후지’)를 배경으로 인생샷","home":"","memo":"","isNew":false,"done":false},{"s":"11:00","m":660,"e":"","n":"JR 니시오야마역 (본토 최남단역, 사진)","ic":"🚉","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 10분","dur":"","out":true,"place":"","cost":"0엔","pb":"차창으로만 보기","par":"","note":"","dl":"","dec":"","chk":"","h":"일본 최남단 역은 오키나와 모노레일에 있어요. 그래서 여기는 ‘JR 최남단’. 북위 몇 도인지 표지판에서 찾아봐요","kk":"노란 우체통을 찾아라!","tt":"노란 우체통 + 선로 + 산이 한 컷에 들어오는 각도 찾기","home":"","memo":"","isNew":false,"done":false},{"s":"11:30","m":690,"e":"","n":"점심: 도센쿄 소멘나가시","ic":"🍜","t":"meal","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 15분","dur":"","out":true,"place":"빙글빙글 도는 소멘 · 단체 착석·정식 단가 확인 예정","cost":"11,000~15,000엔 (9.6만~13만원)","pb":"휴업 → 이케다호 주변 식당 / 우천 → 료칸쇼쿠도 구리야(야마카와)","par":"","note":"","dl":"","dec":"","chk":"","h":"소멘이 도는 건 흐르는 물이 둥근 통을 따라 돌기 때문이에요. 어느 방향으로 돌까?","kk":"국수가 빙글빙글! 젓가락으로 몇 번 만에 잡을까?","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"13:00","m":780,"e":"","n":"이케다호 (유채꽃, 대형 장어)","ic":"🌼","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 10분","dur":"","out":true,"place":"","cost":"0엔","pb":"비 → 매점만 들르기","par":"","note":"","dl":"","dec":"","chk":"","h":"화산이 무너져 생긴 ‘칼데라 호수’로 규슈에서 가장 커요. 백두산 천지도 칼데라 호수예요","kk":"어른 팔보다 굵은 대왕 장어를 만나요. 길이가 얼마나 될까?","tt":"네스호에 ‘네시’가 있다면 여기엔 괴물 ‘잇시’ 전설이 있어요","home":"","memo":"","isNew":false,"done":false},{"s":"14:30","m":870,"e":"","n":"료칸 복귀, 휴식","ic":"🛏️","t":"rep","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 25분","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"15:30","m":930,"e":"","n":"모래찜질 (료칸 내, 15:30 접수 시작, 선착순)","ic":"♨️","t":"gen","g":"NP","gl":"전원","sta":"미정","sc":"tbd","tr":"","dur":"","out":false,"place":"","cost":"12,540엔 (약 10.9만원)","pb":"줄이 길면 16:30에 다시 가기","par":"겐로쿠부로 일반 온천욕","note":"","dl":"","dec":"","chk":"","h":"모래를 데우는 건 땅속 온천의 열이에요. 왜 이부스키 땅은 뜨거울까? (힌트: 화산)","kk":"모래 이불 덮기! 손가락만 꼼지락꼼지락","tt":"모래 속에서 내 맥박이 쿵쿵 느껴지는지 확인해 보기","home":"","memo":"","isNew":false,"done":false},{"s":"15:30","m":930,"e":"","n":"겐로쿠부로 일반 온천욕 (모래찜질 대체)","ic":"♨️","t":"rep","g":"PA","gl":"부모님","sta":"미정","sc":"tbd","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"18:30","m":1110,"e":"","n":"료칸 석식 (11명 한 공간)","ic":"🍱","t":"meal","g":"all","gl":"전원","sta":"확인 필요","sc":"chk","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"18:30 시작을 료칸에 요청함, 확정 여부 확인 필요","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false}]},{"date":"2027-02-08","n":3,"md":"2.8","dow":"월","title":"사쿠라지마 → 센간엔 → 시내","area":"사쿠라지마 + 가고시마 시내","lodge":"온천호텔 나카하라벳소","split":0,"tip":"이동이 가장 많은 날","rules":[["11:00","사쿠라지마 미도착","유노히라 생략"],["13:30","센간엔 미도착","사쿠라지마에서 점심, 센간엔 체류 단축"]],"travel":"약 2시간 32분~2시간 47분","rows":[{"s":"07:30","m":450,"e":"","n":"료칸 조식, 체크아웃 (10:00 이전), 짐 싣기","ic":"🍱","t":"meal","g":"all","gl":"전원","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"아침 모래찜질은 희망자만 (6:00~8:00)","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"09:00","m":540,"e":"","n":"이부스키 → 가고시마항 사쿠라지마 페리터미널","ic":"🚗","t":"pin","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 1시간~1시간 15분 [확인 필요]","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"10:15","m":615,"e":"","n":"사쿠라지마 페리 (차 2대 승선)","ic":"⛴️","t":"pin","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 15분","dur":"","out":true,"place":"","cost":"왕복 13,180엔 (약 11.5만원)","pb":"결항 → 이오월드 수족관","par":"","note":"","dl":"","dec":"","chk":"","h":"사쿠라지마는 원래 섬이었는데 1914년 큰 분화 때 용암이 바다를 메워 육지와 이어졌어요","kk":"배 위에서 화산 꼭대기 연기를 찾아봐요","tt":"갑판에서 화산 정면 타임랩스 15분","home":"","memo":"","isNew":false,"done":false},{"s":"10:35","m":635,"e":"","n":"비지터센터 (20분) → 용암 나기사공원 족욕 (30분)","ic":"🌋","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 2분","dur":"50분","out":true,"place":"","cost":"0엔","pb":"화산재 심하면 족욕 생략","par":"","note":"족욕 수건 지참","dl":"","dec":"","chk":"","h":"화산재는 타고 남은 재가 아니라 잘게 부서진 돌가루예요. 그래서 눈을 비비면 안 돼요. 왜일까?","kk":"화산 옆에서 발 담그기! 까만 용암 돌도 찾아봐요","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"11:30","m":690,"e":"","n":"유노히라 전망소 (30분)","ic":"🔭","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 15분","dur":"30분","out":true,"place":"","cost":"0엔","pb":"시야가 안 좋으면 생략","par":"","note":"","dl":"","dec":"","chk":"","h":"일반인이 갈 수 있는 가장 높은 곳(해발 373m). 산 표면의 골짜기는 무엇이 깎아 만들었을까?","kk":"화산에 가장 가까이 온 탐험대! 바다 건너 도시도 보여요","tt":"활화산 + 시내 파노라마 촬영 포인트","home":"","memo":"","isNew":false,"done":false},{"s":"12:15","m":735,"e":"","n":"사쿠라지마항 → 페리로 가고시마항","ic":"⛴️","t":"pin","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 30분","dur":"","out":true,"place":"","cost":"왕복 요금에 포함","pb":"","par":"","note":"차 약 15분 + 페리 15분","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"13:00","m":780,"e":"","n":"점심: 오카테이 (센간엔 안)","ic":"🍲","t":"meal","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"약 10분 [확인 필요]","dur":"","out":false,"place":"흑소 샤부 3,800엔 · 게이한 2,200엔 · 예약 문의 예정 (센간엔)","cost":"24,200~41,800엔 (21.1만~36.4만원)","pb":"늦으면 미치노에키 사쿠라지마 식당","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"14:00","m":840,"e":"","n":"센간엔 관람 (1시간 30분, 최종 입장 16:30)","ic":"🏯","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"","dur":"1시간 30분","out":true,"place":"","cost":"입장 13,600~15,200엔 + 주차 600~1,000엔 (약 12.4만~14.1만원)","pb":"비 → 쇼코슈세이칸(실내)","par":"","note":"","dl":"","dec":"","chk":"","h":"바다를 연못, 사쿠라지마를 산으로 빌려 쓴 정원(차경). 이 일대의 옛 공장터는 세계유산이에요","kk":"고양이 신사를 찾아라! 임진왜란 때 배에 탄 고양이 이야기가 있어요","tt":"고양이 눈동자 크기로 시간을 쟀다는 전설의 네코가미 신사, 고양이 굿즈 구경","home":"","memo":"","isNew":false,"done":false},{"s":"16:00","m":960,"e":"","n":"나카하라벳소 체크인 (16:00부터), 짐 내리기","ic":"🏨","t":"pin","g":"all","gl":"전원","sta":"확정","sc":"ok","tr":"약 20분 [확인 필요]","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"차 2대 정차(짐 하차) 확인 중 · 좌식 화실, 이불은 직접 깔기","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"17:00","m":1020,"e":"","n":"렌터카 반납 (추오역 서쪽출구점) → 택시로 호텔","ic":"🚗","t":"pin","g":"DR","gl":"운전자 2명","sta":"확정","sc":"ok","tr":"약 10분 [확인 필요]","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"반납 기한 20:30","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"18:30","m":1110,"e":"","n":"석식: 흑돼지 샤브샤브 (아지모리 유력, 텐몬칸)","ic":"🍲","t":"meal","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"","dur":"","out":false,"place":"흑돼지 샤브샤브 · 3층 좌식실 · 도보 거리 [확인 필요]","cost":"48,400엔~ (42.1만원~)","pb":"이치니상 아뮤플라자점 (택시)","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false}]},{"date":"2027-02-09","n":4,"md":"2.9","dow":"화","title":"텐몬칸 도보권 → 그룹별 귀국","area":"가고시마 시내","lodge":"","split":1,"tip":"11명 마지막 점심 후 그룹별 공항 출발","rules":null,"travel":"약 40분","rows":[{"s":"아침","m":null,"e":"","n":"호텔 조식","ic":"🍱","t":"meal","g":"all","gl":"전원","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"포함","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"10:00","m":600,"e":"","n":"체크아웃, 짐 보관 → 텐몬칸 산책","ic":"🛍️","t":"gen","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"","dur":"","out":true,"place":"도보","cost":"","pb":"비 → 아케이드 위주","par":"","note":"짐 보관 가능 여부 확인 중","dl":"","dec":"","chk":"","h":"텐몬칸은 옛날 별과 달력을 연구하던 ‘천문관’이 있던 자리에서 온 이름이에요","kk":"우리 동네 시장이랑 다른 점 3개 찾기","tt":"아케이드 자유 탐색: 한국에 없는 편의점 간식 하나 골라 오기","home":"","memo":"","isNew":false,"done":false},{"s":"11:00","m":660,"e":"","n":"점심: 무자키 (식사 + 시로쿠마 빙수)","ic":"🍧","t":"meal","g":"all","gl":"전원","sta":"미정","sc":"tbd","tr":"","dur":"","out":false,"place":"시로쿠마 빙수 · 도보 · 11시 오픈 때 11명 착석 확인 예정","cost":"19,030~26,950엔 (16.6만~23.4만원)","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"‘시로쿠마’는 흰곰이라는 뜻. 왜 이런 이름이 붙었을까?","kk":"위에서 보면 곰 얼굴이 보여요! 눈·코는 무엇으로 만들었나?","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"11:35","m":695,"e":"","n":"호텔에서 짐 찾기 → 12:00 공항 출발","ic":"🚌","t":"pin","g":"T1","gl":"1팀","sta":"미정","sc":"tbd","tr":"약 40분","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"늦어도 12:00 출발","dec":"이동 수단","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"14:00","m":840,"e":"","n":"텐몬칸 자유 일정 → 짐 찾기 → 공항 출발","ic":"🚌","t":"pin","g":"T2","gl":"2팀","sta":"미정","sc":"tbd","tr":"약 40분","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"14:00 공항 출발","dec":"이동 수단","chk":"","h":"","kk":"","tt":"","home":"","memo":"","isNew":false,"done":false},{"s":"15:15","m":915,"e":"17:05","n":"가고시마 출발 · 제주항공 7C1824","ic":"✈️","t":"pin","g":"T1","gl":"1팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"17:05","memo":"","isNew":false,"done":false},{"s":"17:30","m":1050,"e":"19:10","n":"가고시마 출발 · 대한항공 KE2180","ic":"✈️","t":"pin","g":"T2","gl":"2팀","sta":"확정","sc":"ok","tr":"","dur":"","out":false,"place":"","cost":"","pb":"","par":"","note":"","dl":"","dec":"","chk":"","h":"","kk":"","tt":"","home":"19:10","memo":"","isNew":false,"done":false}]}],"places":"\u003ch2 class=\"sec\">숙소\u003c/h2>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge ok\">확정\u003c/span>\u003c/div>\u003ch3>🏨 이부스키 하쿠스이칸 \u003cspan class=\"muted small\" lang=\"ja\">指宿白水館\u003c/span>\u003c/h3>\u003cp class=\"small num\">2/6 (토)·2/7 (일) 2박\u003c/p>\u003cp class=\"small\">3실: 5인실 우리 가족 · 4인실 형 가족 · 2인실 부모님(서양식)\u003c/p>\u003cp class=\"small\">포함: 석식 2회 · 조식 2회 (모래찜질장은 료칸 안)\u003c/p>\u003cul class=\"plain\">\u003cli>3실 같은 층·인접 배정은 요청만 한 상태 (확약 아님)\u003c/li>\u003cli>2팀은 19:10경 도착 → 체크인 18:00 초과, 2/5까지 전화\u003c/li>\u003cli>온천세는 현지 결제\u003c/li>\u003c/ul>\u003cdiv class=\"row-btns linkrow\" style=\"margin-top:8px\">\u003ca class=\"btn sm num\" href=\"tel:+81993223131\">📞 +81-993-22-3131\u003c/a>\u003ca class=\"btn sm\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.google.com/maps/search/?api=1&query=%E6%8C%87%E5%AE%BF%E7%99%BD%E6%B0%B4%E9%A4%A8\">🗺️ 지도\u003c/a>\u003c/div>\u003c/div>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge ok\">확정\u003c/span>\u003c/div>\u003ch3>🏨 온천호텔 나카하라벳소 \u003cspan class=\"muted small\" lang=\"ja\">温泉ホテル中原別荘\u003c/span>\u003c/h3>\u003cp class=\"small num\">2/8 (월) 1박 · 체크인 16:00 / 체크아웃 10:00\u003c/p>\u003cp class=\"small\">일본식 10다다미 3실 (4·4·3명)\u003c/p>\u003cp class=\"small\">포함: 조식\u003c/p>\u003cul class=\"plain\">\u003cli>좌식 화실, 이불은 직접 깔기\u003c/li>\u003cli>금연·인접·엘리베이터 근처 요청함\u003c/li>\u003cli>2/8 차 2대 정차와 2/9 짐 보관: 확인 중\u003c/li>\u003cli>도시세·입탕세는 현지 결제 [확인 필요]\u003c/li>\u003c/ul>\u003cdiv class=\"row-btns linkrow\" style=\"margin-top:8px\">\u003ca class=\"btn sm num\" href=\"tel:+81992252800\">📞 +81-99-225-2800\u003c/a>\u003ca class=\"btn sm\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.google.com/maps/search/?api=1&query=%E6%B8%A9%E6%B3%89%E3%83%9B%E3%83%86%E3%83%AB%E4%B8%AD%E5%8E%9F%E5%88%A5%E8%8D%98%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E7%85%A7%E5%9B%BD%E7%94%BA15-19\">🗺️ 지도\u003c/a>\u003c/div>\u003c/div>\u003ch2 class=\"sec\">이동\u003c/h2>\u003cdiv class=\"card\">\u003cdiv class=\"contact\">\u003cdiv class=\"grow num\">2/6 공항 → 이부스키\u003csmall>그룹별 · 버스·점보택시·전세송영 중 정하는 중\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow num\">2/7 09:00 ~ 2/8\u003csmall>토요타 렌터카 W2 2대 · 이부스키역 앞점 인수 → 추오역 서쪽출구점 반납(편도) · 면책보상·NOC 면제·ETC 카드 포함\u003c/small>\u003c/div>\u003cspan class=\"badge ok\">확정\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow num\">2/9 시내 → 공항\u003csmall>그룹별 · 1팀 12:00, 2팀 14:00 출발 · 수단 정하는 중\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003c/div>\u003ch2 class=\"sec\">필수 미식 4종\u003c/h2>\u003cdiv class=\"card\">\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">😋 흑돼지 샤브샤브\u003csmall>2/8 저녁\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">😋 사츠마 흑소\u003csmall>2/8 점심 오카테이\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">😋 사츠마아게\u003csmall>먹을 곳 정하는 중\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">😋 시로쿠마 빙수\u003csmall>2/9 점심 무자키\u003c/small>\u003c/div>\u003cspan class=\"badge tbd\">미정\u003c/span>\u003c/div>\u003c/div>\u003ch2 class=\"sec\">맛집\u003c/h2>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge tbd\">미정\u003c/span>\u003cspan class=\"badge num\">2.7 11:30\u003c/span>\u003c/div>\u003ch3>🍜 도센쿄 소멘나가시\u003c/h3>\u003cp class=\"small\">빙글빙글 도는 소멘\u003c/p>\u003cp class=\"small num\">💴 11,000~15,000엔 (9.6만~13만원) · 11인\u003c/p>\u003cp class=\"small muted\">단체 착석·정식 단가 확인 예정\u003c/p>\u003cp class=\"pb\">🅱️ 휴업 → 이케다호 주변 식당 / 우천 → 료칸쇼쿠도 구리야(야마카와)\u003c/p>\u003cdiv class=\"contact\" style=\"padding-bottom:0\">\u003cdiv class=\"grow\">\u003c/div>\u003ca class=\"num\" href=\"tel:+81993322143\">📞 0993-32-2143\u003c/a>\u003c/div>\u003c/div>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge tbd\">미정\u003c/span>\u003cspan class=\"badge num\">2.8 13:00\u003c/span>\u003c/div>\u003ch3>🍲 오카테이 (센간엔 안)\u003c/h3>\u003cp class=\"small\">흑소 샤부 3,800엔 · 게이한 2,200엔\u003c/p>\u003cp class=\"small num\">💴 24,200~41,800엔 (21.1만~36.4만원) · 11인\u003c/p>\u003cp class=\"small muted\">예약 문의 예정 (센간엔)\u003c/p>\u003cp class=\"pb\">🅱️ 늦으면 미치노에키 사쿠라지마 식당\u003c/p>\u003cdiv class=\"contact\" style=\"padding-bottom:0\">\u003cdiv class=\"grow\">\u003c/div>\u003ca class=\"num\" href=\"tel:+81992471551\">📞 099-247-1551\u003c/a>\u003c/div>\u003c/div>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge tbd\">미정\u003c/span>\u003cspan class=\"badge num\">2.8 18:30\u003c/span>\u003c/div>\u003ch3>🍲 흑돼지 샤브샤브 (아지모리 유력, 텐몬칸)\u003c/h3>\u003cp class=\"small\">흑돼지 샤브샤브\u003c/p>\u003cp class=\"small num\">💴 48,400엔~ (42.1만원~) · 11인\u003c/p>\u003cp class=\"small muted\">3층 좌식실 · 도보 거리 [확인 필요]\u003c/p>\u003cp class=\"pb\">🅱️ 이치니상 아뮤플라자점 (택시)\u003c/p>\u003cdiv class=\"contact\" style=\"padding-bottom:0\">\u003cdiv class=\"grow\">\u003c/div>\u003ca class=\"num\" href=\"tel:+81992247634\">📞 099-224-7634\u003c/a>\u003c/div>\u003c/div>\u003cdiv class=\"card\" style=\"margin-bottom:10px\">\u003cdiv class=\"bmeta\" style=\"margin:0 0 6px\">\u003cspan class=\"badge tbd\">미정\u003c/span>\u003cspan class=\"badge num\">2.9 11:00\u003c/span>\u003c/div>\u003ch3>🍧 무자키 (식사 + 시로쿠마 빙수)\u003c/h3>\u003cp class=\"small\">시로쿠마 빙수\u003c/p>\u003cp class=\"small num\">💴 19,030~26,950엔 (16.6만~23.4만원) · 11인\u003c/p>\u003cp class=\"small muted\">도보 · 11시 오픈 때 11명 착석 확인 예정\u003c/p>\u003cdiv class=\"contact\" style=\"padding-bottom:0\">\u003cdiv class=\"grow\">\u003c/div>\u003cspan class=\"badge chk\">확인 필요\u003c/span>\u003c/div>\u003c/div>\u003ch2 class=\"sec\">현장 비용 (11인 총액)\u003c/h2>\u003cdiv class=\"card\">\u003ctable class=\"cost\">\u003ctr>\u003ctd>2/7 점심 도센쿄\u003c/td>\u003ctd class=\"num\">11,000~15,000엔\u003csmall>약 9.6만원~13.1만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>모래찜질 (시트: 11명 기준)\u003c/td>\u003ctd class=\"num\">12,540엔\u003csmall>약 10.9만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>사쿠라지마 페리 왕복\u003c/td>\u003ctd class=\"num\">13,180엔\u003csmall>약 11.5만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>2/8 점심 오카테이\u003c/td>\u003ctd class=\"num\">24,200~41,800엔\u003csmall>약 21.1만원~36.4만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>센간엔 입장 + 주차\u003c/td>\u003ctd class=\"num\">14,200~16,200엔\u003csmall>약 12.4만원~14.1만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>2/8 저녁 흑돼지 샤브\u003c/td>\u003ctd class=\"num\">48,400~엔\u003csmall>약 42.1만원~\u003c/small>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>2/9 점심 무자키\u003c/td>\u003ctd class=\"num\">19,030~26,950엔\u003csmall>약 16.6만원~23.4만원\u003c/small>\u003c/td>\u003c/tr>\u003ctr class=\"tot\">\u003ctd>합계\u003c/td>\u003ctd class=\"num\">142,550엔 이상\u003csmall>약 124만원 이상\u003c/small>\u003c/td>\u003c/tr>\u003c/table>\u003cp class=\"small muted\" style=\"margin-top:8px\">100엔 = 870원 기준. 공항 이동·택시·주유·간식·현지 세금은 빠져 있음.\u003c/p>\u003c/div>","teen":["가이몬다케 배경 인생샷 (나가사키바나)","노란 우체통 + 선로 한 컷 (니시오야마역)","페리 갑판에서 화산 타임랩스","센간엔 고양이 신사 인증샷","한국에 없는 편의점 간식 골라 오기 (텐몬칸)"],"prep":"\u003ch2 class=\"sec\">함께 준비할 것\u003c/h2>\u003cdiv class=\"card\">\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">여권 유효기간 점검\u003csmall>각 가족\u003c/small>\u003c/div>\u003cspan class=\"badge num\">~12/8\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">Visit Japan Web 등록\u003csmall>각 가족\u003c/small>\u003c/div>\u003cspan class=\"badge num\">~1/7\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">여행자보험 가입\u003csmall>각 가족\u003c/small>\u003c/div>\u003cspan class=\"badge num\">~1/7\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">엔화 환전 (버스·택시용 현금 포함), eSIM, 상비약\u003csmall>각 가족\u003c/small>\u003c/div>\u003cspan class=\"badge num\">~1/30\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">입국심사에서 자동화 게이트 대신 여권 스탬프 받기 (운전자 2명)\u003csmall>스탬프가 없으면 렌터카 인수 불가 · 본인·형\u003c/small>\u003c/div>\u003cspan class=\"badge num\">~2/6\u003c/span>\u003c/div>\u003c/div>\u003ch2 class=\"sec\">🌋 화산재 대비\u003c/h2>\u003cdiv class=\"card\">\u003cul class=\"plain\">\u003cli>마스크와 우산: 화산재가 바람을 타고 떨어질 수 있어요\u003c/li>\u003cli>콘택트렌즈보다 안경. 눈에 들어가면 비비지 말고 물로 씻기\u003c/li>\u003cli>차 유리는 마른 채로 닦지 말고 물부터 뿌리기\u003c/li>\u003cli>족욕용 수건 (2/8 용암 나기사공원)\u003c/li>\u003cli>2/8 아침에 사쿠라지마 화산·바람 예보 확인 (일본 기상청)\u003c/li>\u003c/ul>\u003c/div>\u003ch2 class=\"sec\">연락처\u003c/h2>\u003cdiv class=\"card\">\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">이부스키 하쿠스이칸\u003csmall>2/6·2/7 숙소\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81993223131\">+81-993-22-3131\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">온천호텔 나카하라벳소\u003csmall>2/8 숙소\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81992252800\">+81-99-225-2800\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">토요타 렌터카 예약센터\u003csmall>8:00~20:00 · 2/7~2/8 렌터카\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81925770091\">+81-92-577-0091\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">도센쿄 소멘나가시\u003csmall>2/7 점심\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81993322143\">0993-32-2143\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">센간엔 (오카테이)\u003csmall>2/8 점심·관람\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81992471551\">099-247-1551\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">아지모리\u003csmall>2/8 저녁 (유력)\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+81992247634\">099-224-7634\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">무자키\u003csmall>2/9 점심 · 전화번호 [확인 필요]\u003c/small>\u003c/div>\u003cspan class=\"badge chk\">확인 필요\u003c/span>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">일본 경찰\u003csmall>긴급\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:110\">110\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">일본 구급·화재\u003csmall>긴급\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:119\">119\u003c/a>\u003c/div>\u003cdiv class=\"contact\">\u003cdiv class=\"grow\">외교부 영사콜센터\u003csmall>24시간\u003c/small>\u003c/div>\u003ca class=\"num\" href=\"tel:+82232100404\">+82-2-3210-0404\u003c/a>\u003c/div>\u003c/div>","sites":[{"name":"나가사키바나·류구신사","q":"우라시마 타로와 별주부전은 어디가 닮았을까?","q2":"조개껍데기에 어떤 소원을 썼나요?","her":true},{"name":"JR 니시오야마역","q":"왜 ‘일본 최남단’이 아니라 ‘JR 최남단’일까?","q2":"우체통은 무슨 색이었나요?","her":true},{"name":"도센쿄 소멘나가시","q":"소멘은 어느 방향으로, 왜 돌까?","q2":"국수를 몇 번 만에 잡았나요?","her":true},{"name":"이케다호","q":"칼데라 호수는 어떻게 생길까?","q2":"장어는 내 키보다 길었나요?","her":true},{"name":"모래찜질","q":"모래를 데우는 열은 어디서 왔을까?","q2":"모래 이불은 무거웠나요, 가벼웠나요?","her":true},{"name":"사쿠라지마 페리","q":"사쿠라지마는 언제 육지와 이어졌을까?","q2":"화산에서 연기가 나왔나요?","her":true},{"name":"비지터센터·족욕","q":"화산재는 무엇으로 되어 있을까?","q2":"까만 돌은 어디서 왔을까요?","her":true},{"name":"유노히라 전망소","q":"산 표면의 깊은 골짜기는 무엇이 만들었을까?","q2":"여기는 높이가 몇 미터일까요?","her":true},{"name":"센간엔","q":"정원에서 ‘산’과 ‘연못’ 역할을 하는 것은?","q2":"고양이 신사를 찾았나요?","her":true},{"name":"텐몬칸","q":"텐몬칸이라는 이름은 어디에서 왔을까?","q2":"우리 동네와 다른 점 3가지는?","her":true},{"name":"무자키 시로쿠마","q":"왜 ‘흰곰’이라고 부를까?","q2":"곰 얼굴은 무엇으로 만들었나요?","her":true}],"stamps":[{"label":"첫째","s":[null,null,null,null,null,null,null,null,null,null,null]},{"label":"둘째","s":[null,null,null,null,null,null,null,null,null,null,null]},{"label":"셋째","s":[null,null,null,null,null,null,null,null,null,null,null]}]}</script><script>(function shareViewer() {
+  var D = JSON.parse(document.getElementById('trip-data').textContent);
+  var st = { tab: 'plan', day: 0, who: 'all', rain: false, big: false, kid: 0 };
+  try { var sv = JSON.parse(localStorage.getItem('kg27.view') || '{}'); if (D.sees.hasOwnProperty(sv.who)) st.who = sv.who; st.big = !!sv.big; } catch (x) { }
+  function keep() { try { localStorage.setItem('kg27.view', JSON.stringify({ who: st.who, big: st.big })); } catch (x) { } }
+  function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function seoul() {
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var p = {}; f.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { date: p.year + '-' + p.month + '-' + p.day, min: (+p.hour % 24) * 60 + (+p.minute) };
+  }
+  function hm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  function seen(r) { var v = D.sees[st.who]; return !v || v.indexOf(r.g) >= 0; }
+  var today = seoul();
+  D.days.forEach(function (d, i) { if (d.date === today.date) st.day = i; });
+  function dday() { var n = Math.round((Date.parse(D.days[0].date) - Date.parse(seoul().date)) / 864e5); return n > 0 ? 'D-' + n : n === 0 ? 'D-DAY' : ''; }
+  function whoBar() { return '<div class="filters">' + D.who.map(function (w) { return '<button data-who="' + w[0] + '" aria-pressed="' + (st.who === w[0]) + '">' + w[1] + '</button>'; }).join('') + '<button data-t="rain" aria-pressed="' + st.rain + '">☔🌋 비·화산재</button><button data-t="big" aria-pressed="' + st.big + '">가 크게</button></div>'; }
+  function lane(d, g, name) { return '<div class="lane ' + g + '"><b>' + name + '</b>' + d.rows.filter(function (r) { return r.g === g; }).map(function (r) { return '<div><span class="num">' + r.s + '</span> ' + r.ic + ' ' + e(r.n.replace(/ \(.*\)$/, '')) + '</div>'; }).join('') + '</div>'; }
+  function plan() {
+    var d = D.days[st.day], h = '';
+    h += '<div class="dayhead"><h1>' + d.n + '일차 · ' + d.md.replace('.', '월 ') + '일 ' + d.dow + '요일</h1><div class="route">' + e(d.title) + '</div></div>' + whoBar();
+    h += '<div class="sumbar"><span class="sum">' + (d.lodge ? '🏨 ' + e(d.lodge) : '🏠 귀국') + '</span><span class="sum num">🛣️ 이동 ' + e(d.travel) + '</span></div><p class="small muted">' + e(d.tip) + '</p>';
+    if (d.rules) h += '<div class="rules"><b>⏰ 마감 규칙</b>' + d.rules.map(function (r) { return '<div><span class="num">' + r[0] + '</span>까지 ' + e(r[1]) + ' → <b>' + e(r[2]) + '</b></div>'; }).join('') + '</div>';
+    if (d.split && st.who === 'all') h += '<div class="lanes">' + lane(d, 'T1', '1팀 · 7명') + lane(d, 'T2', '2팀 · 4명') + '</div>';
+    var now = seoul(), drawn = now.date !== d.date;
+    h += '<div class="tl">';
+    d.rows.forEach(function (r) {
+      if (!seen(r)) return;
+      if (!drawn && r.m != null && r.m > now.min) { h += '<div class="nowl num">지금 ' + hm(now.min) + '</div>'; drawn = true; }
+      h += '<div class="item t-' + r.t + ' g-' + r.g + (r.done ? ' done' : '') + '"><div class="tcol num">' + r.s + (r.e ? '<small>' + r.e + '</small>' : '') + '</div><div class="rail"><span class="node"></span></div><div class="bcard">';
+      h += '<div class="bhead"><span class="ico">' + r.ic + '</span><span class="nm">' + e(r.n) + (r.done ? ' ✓' : '') + '</span>' + (r.dur ? '<span class="dur num">' + r.dur + '</span>' : '') + '</div>';
+      h += '<div class="bmeta">' + (r.isNew ? '<span class="badge new">NEW</span>' : '') + '<span class="badge ' + r.sc + '">' + r.sta + '</span><span class="badge grp ' + r.g + '">' + r.gl + '</span>' + (r.tr ? '<span class="badge num">이동 ' + e(r.tr) + '</span>' : '') + (st.rain && r.out ? '<span class="badge rain">☔🌋 야외</span>' : '') + '</div>';
+      if (r.dl) h += '<div class="w bad">⏰ ' + e(r.dl) + '</div>';
+      if (r.dec) h += '<div class="w warn">정하는 중 · ' + e(r.dec) + '</div>';
+      if (r.chk) h += '<div class="w bad">확인 필요 · ' + e(r.chk) + '</div>';
+      if (r.par) h += '<div class="par">👵👴 부모님: ' + e(r.par) + '</div>';
+      if (r.pb) h += '<div class="pb' + (st.rain ? ' on' : '') + '">🅱️ ' + e(r.pb) + '</div>';
+      if (r.place) h += '<div class="opsline">' + e(r.place) + '</div>';
+      if (r.cost) h += '<div class="opsline num">💴 ' + e(r.cost) + '</div>';
+      if (r.note) h += '<div class="opsline">ℹ️ ' + e(r.note) + '</div>';
+      if (st.who !== 'PA') { if (r.h) h += '<div class="kid">📜 ' + e(r.h) + '</div>'; if (r.kk) h += '<div class="kid">🎈 ' + e(r.kk) + '</div>'; if (r.tt) h += '<div class="kid">🎧 ' + e(r.tt) + '</div>'; }
+      if (r.memo) h += '<div class="memo">📝 ' + e(r.memo) + '</div>';
+      if (r.home) h += '<div class="chips"><span class="homel num">🏠 인천 도착 ' + r.home + '</span></div>';
+      h += '</div></div>';
+    });
+    if (!drawn) h += '<div class="nowl num">지금 ' + hm(now.min) + '</div>';
+    return h + '</div><p class="dnote">📜 11세 · 🎈 9세 · 🎧 10대 조카 · 🅱️ Plan B<br>시각은 그 일정을 시작(이동 출발)하는 때이고 이동시간은 어림값입니다. 한국과 시차 없음.<br>' + e(D.asof) + ' 일정표 기준</p>';
+  }
+  function over() {
+    return '<h2 class="sec">4일 한눈에</h2>' + D.days.map(function (d, i) {
+      var c = { '확정': 0, '미정': 0, '확인 필요': 0 }; d.rows.forEach(function (r) { c[r.sta]++; });
+      return '<button class="ov" data-day="' + i + '"><div class="t">' + d.n + '일차 · ' + d.md + ' ' + d.dow + '</div><div class="r">' + e(d.title) + '</div><div class="stats"><span class="badge">📍 ' + e(d.area) + '</span><span class="badge">' + (d.lodge ? '🏨 ' + e(d.lodge) : '🏠 귀국') + '</span><span class="badge num">이동 ' + e(d.travel) + '</span></div><div class="stats"><span class="badge ok num">확정 ' + c['확정'] + '</span><span class="badge tbd num">미정 ' + c['미정'] + '</span>' + (c['확인 필요'] ? '<span class="badge chk num">확인 필요 ' + c['확인 필요'] + '</span>' : '') + '</div>' +
+        '<div class="keys">' + d.rows.filter(function (r) { return r.t === 'gen'; }).map(function (r) { return '<span class="num">' + r.s + '</span> ' + r.ic + ' ' + e(r.n.replace(/ \(.*?\)/g, '')); }).join('<br>') + '</div></button>';
+    }).join('');
+  }
+  function stamps() {
+    var k = D.stamps[st.kid];
+    var h = '<h2 class="sec">도장판</h2><div class="kids">' + D.stamps.map(function (x, i) { var c = x.s.filter(Boolean).length; return '<button class="kidbtn" data-kid="' + i + '" aria-pressed="' + (i === st.kid) + '"><b>' + e(x.label) + '</b><small class="num">' + c + '/' + D.sites.length + '</small></button>'; }).join('') + '</div><div class="board">';
+    D.sites.forEach(function (s, i) {
+      var q = st.kid === 0 ? s.q : s.q2;
+      h += '<div class="cell"><span class="no">' + (i + 1) + '</span><span class="sn">' + e(s.name) + '</span>' + (q ? '<span class="q">' + (st.kid === 0 ? '📜 ' : '🎈 ') + e(q) + '</span>' : '') + (k.s[i] ? '<span class="seal' + (s.her ? '' : ' c') + '"><b>' + (s.her ? '薩摩' : '다녀옴') + '</b><span class="num">' + e(k.s[i]) + '</span></span>' : '') + '</div>';
+    });
+    return h + '</div><h2 class="sec">🎧 10대 미션</h2><div class="card"><ul class="plain">' + D.teen.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul></div>';
+  }
+  var TABS = [['plan', '📅', '일정'], ['over', '🗺️', '한눈에'], ['place', '🏨', '숙소·맛집'], ['stamp', '🏅', '도장판'], ['prep', '📞', '준비·연락']];
+  function render() {
+    var top = '<header class="top"><div class="wrap"><div class="top-row"><div class="brand"><b>가고시마 가족여행</b><span>2027. 2. 6 – 9 · ' + e(D.updated) + ' 업데이트 · 보기 전용' + (D.hasPrev ? ' · NEW는 바뀐 일정' : '') + '</span></div>' + (dday() ? '<span class="save-pill dd num">' + dday() + '</span>' : '') + '</div>' +
+      (st.tab === 'plan' ? '<div class="dtabs">' + D.days.map(function (x, i) { return '<button class="dtab" data-day="' + i + '" aria-selected="' + (i === st.day) + '"><small>' + x.n + '일차</small><strong class="num">' + x.md + ' ' + x.dow + '</strong></button>'; }).join('') + '</div>' : '') + '</div></header>';
+    var body = st.tab === 'plan' ? plan() : st.tab === 'over' ? over() : st.tab === 'place' ? D.places : st.tab === 'stamp' ? stamps() : D.prep;
+    document.body.classList.toggle('big', st.big);
+    document.getElementById('app').innerHTML = top + '<main><div class="wrap">' + body + '</div></main><nav class="nav"><div class="wrap">' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '"' + (st.tab === t[0] ? ' aria-current="page"' : '') + '><span>' + t[1] + '</span>' + t[2] + '</button>'; }).join('') + '</div></nav>';
+    document.documentElement.style.setProperty('--toph', document.querySelector('.top').offsetHeight + 'px');
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.dataset.tab) { st.tab = t.dataset.tab; window.scrollTo(0, 0); }
+    else if (t.dataset.day) { st.day = +t.dataset.day; st.tab = 'plan'; window.scrollTo(0, 0); }
+    else if (t.dataset.who) { st.who = t.dataset.who; keep(); }
+    else if (t.dataset.t) { st[t.dataset.t] = !st[t.dataset.t]; keep(); }
+    else if (t.dataset.kid) st.kid = +t.dataset.kid;
+    else return;
+    render();
+  });
+  render();
+  setInterval(function () { if (st.tab === 'plan' && seoul().date === D.days[st.day].date) render(); }, 60000);
+})();</script></body></html>
